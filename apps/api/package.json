@@ -6,7 +6,7 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "DATABASE_URL=\"file:$(pwd)/prisma/test.db\" prisma migrate deploy && DATABASE_URL=\"file:$(pwd)/prisma/test.db\" tsx prisma/seed.ts && vitest run",
     "test:watch": "vitest",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",

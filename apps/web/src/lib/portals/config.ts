@@ -10,6 +10,7 @@ import {
   Hourglass,
   Users,
   Vault,
+  ClipboardCheck,
 } from "lucide-react";
 
 export interface PortalNavItem {
@@ -30,6 +31,7 @@ const ROUTE_META: Record<PortalRouteId, Omit<PortalNavItem, "routeId">> = {
   "time-machine": { segment: "time-machine", label: "Time Machine", icon: Hourglass, teaser: true },
   vault: { segment: "vault", label: "Succession Vault", icon: Vault },
   clients: { segment: "clients", label: "Clients", icon: Users },
+  desk: { segment: "desk", label: "Fin Desk", icon: ClipboardCheck },
 };
 
 export const PORTALS: Record<PortalId, PortalDefinition> = {
@@ -40,7 +42,7 @@ export const PORTALS: Record<PortalId, PortalDefinition> = {
     description: "Full family wealth, tax radar, Action Cards, and ARCHITECT — the complete command view.",
     persona: { name: "Vikram Kapoor", subtitle: "PAN · ABCKP1234A", initial: "V" },
     badge: "Principal",
-    routes: ["dashboard", "wealth", "firewall", "actions", "architect", "honesty-check", "time-machine"],
+    routes: ["dashboard", "wealth", "firewall", "actions", "desk", "architect", "honesty-check", "time-machine"],
     scopeNote: "Full family visibility — you control consent for all other portals.",
   },
   family: {
@@ -70,7 +72,7 @@ export const PORTALS: Record<PortalId, PortalDefinition> = {
     description: "Client reconciliation, AIS mismatches, harvest memos, and export-ready tax packs.",
     persona: { name: "CA Mehta & Co", subtitle: "Kapoor Family · FY 2025-26", initial: "M" },
     badge: "Advisor",
-    routes: ["clients", "firewall", "actions", "architect"],
+    routes: ["clients", "desk", "firewall", "actions", "architect"],
     scopeNote: "Tax and compliance scope only — Vikram granted read access via Advisor Mesh.",
   },
   rm: {

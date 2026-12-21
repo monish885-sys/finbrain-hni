@@ -1,0 +1,292 @@
+{
+  "note": "Kapoor demo fixtures only. No real PII. Password hashes omitted.",
+  "engine": "SQLite local (Prisma). Production design: PostgreSQL + pgvector, India residency.",
+  "table_counts": {
+    "AaConsent": 0,
+    "ActionCardRecord": 6,
+    "Asset": 21,
+    "AssetLot": 7,
+    "AuditLog": 1,
+    "BrainsetRecord": 1,
+    "BrokerConnection": 0,
+    "ConversationAudit": 1,
+    "CorpusChunkRecord": 45,
+    "DayPlanRecord": 1,
+    "Family": 1,
+    "FamilyMember": 1,
+    "FirewallMeta": 1,
+    "FirewallMismatch": 6,
+    "LegalEntity": 4,
+    "LinkedAccount": 0,
+    "Nominee": 3,
+    "Person": 4,
+    "TaxLot": 0,
+    "User": 1,
+    "_prisma_migrations": 5
+  },
+  "family": [
+    {
+      "id": "fam_kapoor_001",
+      "name": "Kapoor Family",
+      "onboardingStatus": "complete",
+      "totalNetWorthInr": 80000000000.0,
+      "heldAwayPct": 55.0,
+      "primaryBank": "HDFC",
+      "nomineeGaps": 2
+    }
+  ],
+  "persons": [
+    {
+      "name": "Vikram",
+      "role": "principal",
+      "panMasked": "AB****4A",
+      "netWorthInr": 18000000000.0
+    },
+    {
+      "name": "Ananya",
+      "role": "spouse",
+      "panMasked": "AB****4B",
+      "netWorthInr": 6500000000.0
+    },
+    {
+      "name": "Ramesh",
+      "role": "parent",
+      "panMasked": "AB****4C",
+      "netWorthInr": 4500000000.0
+    },
+    {
+      "name": "Arjun",
+      "role": "child",
+      "panMasked": "AB****4D",
+      "netWorthInr": 2500000000.0
+    }
+  ],
+  "legal_entities": [
+    {
+      "type": "huf",
+      "name": "Kapoor HUF",
+      "panMasked": "AB****8H",
+      "netWorthInr": 22000000000.0
+    },
+    {
+      "type": "private_trust",
+      "name": "Kapoor Family Trust",
+      "panMasked": "AB****2T",
+      "netWorthInr": 15000000000.0
+    },
+    {
+      "type": "pvt_ltd",
+      "name": "Kapoor Holdings Pvt Ltd",
+      "panMasked": "AA****4P",
+      "netWorthInr": 6500000000.0
+    },
+    {
+      "type": "pvt_ltd",
+      "name": "Real Estate (Jaipur + Mumbai)",
+      "panMasked": "XXXX",
+      "netWorthInr": 5000000000.0
+    }
+  ],
+  "assets_sample": [
+    {
+      "symbol": "INFY",
+      "name": "Infosys Ltd",
+      "assetType": "equity",
+      "custodian": "Zerodha",
+      "currentValueInr": 3500000000.0,
+      "gainType": "stcg",
+      "source": "cas"
+    },
+    {
+      "symbol": "RELIANCE",
+      "name": "Reliance Industries",
+      "assetType": "equity",
+      "custodian": "HDFC Demat",
+      "currentValueInr": 4000000000.0,
+      "gainType": "stcg",
+      "source": "aa"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "name": "Tata Steel Ltd",
+      "assetType": "equity",
+      "custodian": "Groww",
+      "currentValueInr": 988000000.0,
+      "gainType": "stcg",
+      "source": "cas"
+    },
+    {
+      "symbol": "ITC",
+      "name": "ITC Ltd",
+      "assetType": "equity",
+      "custodian": "Zerodha",
+      "currentValueInr": 4500000000.0,
+      "gainType": "ltcg",
+      "source": "cas"
+    },
+    {
+      "symbol": "HDFC-LARGECAP",
+      "name": "HDFC Large Cap Fund",
+      "assetType": "mf",
+      "custodian": "Groww",
+      "currentValueInr": 800000000.0,
+      "gainType": "stcg",
+      "source": "aa"
+    },
+    {
+      "symbol": "MARCELLUS-PMS",
+      "name": "Marcellus PMS",
+      "assetType": "pms",
+      "custodian": "Marcellus",
+      "currentValueInr": 4500000000.0,
+      "gainType": "ltcg",
+      "source": "manual"
+    },
+    {
+      "symbol": "SBI-FD",
+      "name": "SBI Fixed Deposit",
+      "assetType": "fd",
+      "custodian": "SBI",
+      "currentValueInr": 10500000000.0,
+      "gainType": "none",
+      "source": "aa"
+    },
+    {
+      "symbol": "HDFC-SAV",
+      "name": "HDFC Savings Account",
+      "assetType": "cash",
+      "custodian": "HDFC",
+      "currentValueInr": 2500000000.0,
+      "gainType": "none",
+      "source": "aa"
+    },
+    {
+      "symbol": "AIF-PE",
+      "name": "Kotak AIF Category II",
+      "assetType": "aif",
+      "custodian": "Kotak",
+      "currentValueInr": 9500000000.0,
+      "gainType": "none",
+      "source": "manual"
+    },
+    {
+      "symbol": "RE-JAIPUR",
+      "name": "Commercial Property \u2014 Jaipur",
+      "assetType": "re",
+      "custodian": "Self",
+      "currentValueInr": 3500000000.0,
+      "gainType": "ltcg",
+      "source": "document_ai"
+    },
+    {
+      "symbol": "TCS",
+      "name": "Tata Consultancy Services",
+      "assetType": "equity",
+      "custodian": "ICICI Demat",
+      "currentValueInr": 4000000000.0,
+      "gainType": "ltcg",
+      "source": "cas"
+    },
+    {
+      "symbol": "WIPRO",
+      "name": "Wipro Ltd",
+      "assetType": "equity",
+      "custodian": "ICICI Demat",
+      "currentValueInr": 1700000000.0,
+      "gainType": "ltcg",
+      "source": "cas"
+    }
+  ],
+  "firewall_mismatches": [
+    {
+      "severity": "critical",
+      "title": "SBI FD interest \u20b92.5 Cr \u2014 not in ledger",
+      "institution": "SBI",
+      "amountInr": 250000000.0
+    },
+    {
+      "severity": "warning",
+      "title": "Zerodha STCG \u20b960L \u2014 class mismatch",
+      "institution": "Zerodha",
+      "amountInr": 60000000.0
+    },
+    {
+      "severity": "warning",
+      "title": "TDS \u20b934L on FD \u2014 not claimed in return",
+      "institution": "ICICI Bank",
+      "amountInr": 34000000.0
+    },
+    {
+      "severity": "critical",
+      "title": "US brokerage account \u2014 Schedule FA missing",
+      "institution": "Interactive Brokers",
+      "amountInr": 850000000.0
+    },
+    {
+      "severity": "info",
+      "title": "MF redemption reported twice in AIS",
+      "institution": "HDFC AMC",
+      "amountInr": 235000000.0
+    },
+    {
+      "severity": "warning",
+      "title": "Schedule AL \u2014 assets not fully disclosed",
+      "institution": "Self",
+      "amountInr": 3500000000.0
+    }
+  ],
+  "action_cards": [
+    {
+      "type": "harvest",
+      "status": "pending",
+      "title": "Tax Harvest \u2014 TATASTEEL loss offset",
+      "savingsInr": 1460000.0
+    },
+    {
+      "type": "harvest",
+      "status": "pending",
+      "title": "MF loss harvest \u2014 HDFC Large Cap",
+      "savingsInr": 450000.0
+    },
+    {
+      "type": "firewall_fix",
+      "status": "pending",
+      "title": "Fix SBI FD interest mismatch",
+      "savingsInr": 0.0
+    },
+    {
+      "type": "advance_tax",
+      "status": "pending",
+      "title": "Advance tax due \u2014 Q1 FY 2026-27",
+      "savingsInr": 0.0
+    },
+    {
+      "type": "firewall_fix",
+      "status": "pending",
+      "title": "Schedule FA \u2014 disclose US brokerage",
+      "savingsInr": 0.0
+    },
+    {
+      "type": "nominee_fix",
+      "status": "pending",
+      "title": "Zerodha demat \u2014 nominee missing",
+      "savingsInr": 0.0
+    }
+  ],
+  "brainset": [
+    {
+      "id": "bs-fam_kapoor_001",
+      "status": "active",
+      "financialYear": "2026-27"
+    }
+  ],
+  "day_plans": [
+    {
+      "id": "dp-bs-fam_kapoor_001-20261221",
+      "status": "awaiting_ca",
+      "asOfDate": "2026-12-21",
+      "financialYear": "2026-27"
+    }
+  ],
+  "corpus_count": 45
+}

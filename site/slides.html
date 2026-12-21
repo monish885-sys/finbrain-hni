@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAPSTONE — Third Review Slides</title>
+  <style>
+    :root {
+      --navy: #182849; --card: #20345a; --deep: #121e37;
+      --gold: #d0a652; --white: #fff; --muted: #b4bed2; --light: #e6ebf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #0b1220; color: var(--white); font-family: Calibri, "Segoe UI", sans-serif; }
+    .deck { height: 100%; display: flex; align-items: center; justify-content: center; }
+    .slide {
+      display: none; width: min(96vw, 1280px); aspect-ratio: 16/9;
+      background: var(--navy); border-radius: 10px; padding: 3% 3.4%;
+      position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .slide.active { display: flex; flex-direction: column; }
+    h1 { font-size: clamp(28px, 3.4vw, 48px); }
+    h2 { font-size: clamp(22px, 2.4vw, 32px); }
+    .sub { color: var(--gold); margin: 6px 0 14px; font-size: clamp(13px, 1.2vw, 16px); }
+    .muted { color: var(--muted); }
+    .accent { width: 72px; height: 5px; background: var(--gold); border-radius: 2px; margin-bottom: 16px; }
+    .footer { position: absolute; left: 3.4%; right: 3.4%; bottom: 3%; display: flex; justify-content: space-between; color: var(--gold); font-size: 12px; }
+    .footer span:last-child { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { border: 1.5px solid var(--gold); color: var(--gold); border-radius: 12px; padding: 8px 12px; font-size: 13px; background: var(--deep); }
+    .grid { display: grid; gap: 10px; flex: 1; min-height: 0; }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g3 { grid-template-columns: 1.1fr 1fr 1fr; }
+    .g2 { grid-template-columns: 1.15fr .85fr; }
+    .card { background: var(--card); border-radius: 12px; padding: 10px; border: 1px solid transparent; min-height: 0; }
+    .card.gold { border-color: var(--gold); }
+    .card h3 { color: var(--gold); font-size: 14px; margin-bottom: 6px; }
+    .card p, .card li { color: var(--light); font-size: 13px; line-height: 1.4; }
+    .card ul { list-style: none; }
+    .card li { margin: 4px 0; }
+    .card li::before { content: "▸ "; color: var(--gold); }
+    img.shot { width: 100%; height: 118px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); }
+    .slide2 img.shot { height: 132px; }
+    pre {
+      background: #0f172a; color: #dbe7ff; border-radius: 8px; padding: 8px;
+      font-size: 11px; line-height: 1.35; overflow: auto; max-height: 210px; white-space: pre-wrap;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi { background: var(--deep); border-radius: 10px; padding: 10px; }
+    .kpi b { display: block; color: var(--gold); font-size: 20px; }
+    .kpi span { color: var(--muted); font-size: 12px; }
+    .help { position: fixed; top: 12px; right: 16px; color: var(--muted); font-size: 12px; }
+    .nav { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .nav button, .nav a {
+      background: rgba(24,40,73,.92); color: var(--gold); border: 1px solid var(--gold);
+      border-radius: 999px; padding: 8px 14px; cursor: pointer; font: inherit; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="help">← → or click · F fullscreen · demo password capstone2026</div>
+  <div class="deck" id="deck">
+
+    <section class="slide active">
+      <div class="accent"></div>
+      <h1>CAPSTONE</h1>
+      <p style="font-size:clamp(18px,2vw,28px);margin-top:6px">Third Review · Stable working stage</p>
+      <p class="sub">Wealth command layer for Indian HNIs — observation and orchestration only</p>
+      <p class="muted" style="max-width:820px;line-height:1.45">
+        Review 1 sold the idea. Review 2 showed the spine. Review 3 is the show-ready system:
+        working portals, live Fin answers, persisted database, and a CA → HNI desk.
+      </p>
+      <div class="chips">
+        <span class="chip">Frontend portals</span>
+        <span class="chip">NestJS API</span>
+        <span class="chip">Prisma DB + RAG corpus</span>
+        <span class="chip">Fin citations</span>
+        <span class="chip">CA → HNI desk</span>
+      </div>
+      <p style="margin-top:22px;font-size:16px">Live presentation: open the working demo from this site. Password <strong style="color:var(--gold)">capstone2026</strong></p>
+      <div class="footer"><span>CAPSTONE · Monish Balusu · Third Review</span><span>1 / 4</span></div>
+    </section>
+
+    <section class="slide">
+      <h2>Frontend snapshots — working product</h2>
+      <p class="sub">Kapoor family demo · six portals · Action Cards are instructions, never execution</p>
+      <div class="grid g4">
+        <div class="card"><h3>Daily Glance</h3><img class="shot" src="./snapshots/frontend-dashboard.png" alt="Daily Glance" /><p>₹8000 Cr family view, tax radar, pending cards.</p></div>
+        <div class="card"><h3>God Mode</h3><img class="shot" src="./snapshots/frontend-god-mode.png" alt="God Mode" /><p>8 entities, 21 holdings, 55% held-away.</p></div>
+        <div class="card"><h3>Tax Firewall</h3><img class="shot" src="./snapshots/frontend-firewall.png" alt="Tax Firewall" /><p>847 AIS entries · 6 mismatches for CA export.</p></div>
+        <div class="card"><h3>Action Cards</h3><img class="shot" src="./snapshots/frontend-actions.png" alt="Action Cards" /><p>Harvest and compliance inbox. User acts outside.</p></div>
+        <div class="card"><h3>ARCHITECT / Fin</h3><img class="shot" src="./snapshots/frontend-architect.png" alt="ARCHITECT" /><p>HUF gift answer cites Section 64(2) and 56(2)(vii).</p></div>
+        <div class="card"><h3>Owner Desk</h3><img class="shot" src="./snapshots/frontend-desk.png" alt="Owner desk" /><p>HNI sees Day Plan only after CA review.</p></div>
+        <div class="card"><h3>CA Desk</h3><img class="shot" src="./snapshots/frontend-ca-desk.png" alt="CA desk" /><p>CA approves or rejects Fin proposals first.</p></div>
+        <div class="card gold"><h3>Advisor Mesh</h3><img class="shot" src="./snapshots/frontend-portals.png" alt="Portals" /><p>Owner · Family · CA · RM · CIO · Successor — consent scoped.</p></div>
+      </div>
+      <div class="footer"><span>CAPSTONE · Third Review · Frontend</span><span>2 / 4</span></div>
+    </section>
+
+    <section class="slide">
+      <h2>Backend + database snapshots</h2>
+      <p class="sub">Local Nest API on :4000 · Prisma SQLite for review · production design is Postgres in India</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g2">
+        <div class="card gold">
+          <h3>API snapshot</h3>
+          <pre id="backend">Loading backend snapshot…</pre>
+        </div>
+        <div class="card gold">
+          <h3>DB snapshot · fam_kapoor_001</h3>
+          <pre id="db">Loading database snapshot…</pre>
+        </div>
+      </div>
+      <div class="footer"><span>CAPSTONE · Third Review · Backend &amp; DB</span><span>3 / 4</span></div>
+    </section>
+
+    <section class="slide">
+      <h2>Ready to present</h2>
+      <p class="sub">What changed since Review 2, and how to demo it live</p>
+      <div class="grid g3">
+        <div class="card gold">
+          <h3>Since Review 2</h3>
+          <ul>
+            <li>API starts without Redis</li>
+            <li>Tests no longer pollute demo DB</li>
+            <li>Fin Desk UI: CA then HNI</li>
+            <li>Demo screens no longer flash empty zeros</li>
+            <li>Review snapshots + public Pages stage</li>
+          </ul>
+        </div>
+        <div class="card gold">
+          <h3>Live walkthrough</h3>
+          <ul>
+            <li>Login with capstone2026</li>
+            <li>Owner → God Mode → Firewall</li>
+            <li>Action Cards = instructions only</li>
+            <li>Ask ARCHITECT: gift ₹50L to HUF</li>
+            <li>CA Desk approve → Owner Desk approve</li>
+          </ul>
+        </div>
+        <div class="card gold">
+          <h3>Still out of lane</h3>
+          <ul>
+            <li>No trade execution or custody</li>
+            <li>No ITR e-filing</li>
+            <li>No commission products</li>
+            <li>LLM never does tax math</li>
+            <li>Setu live AA still needs Bridge keys</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:14px">Open the working demo from the button below. Thank you — questions welcome.</p>
+      <div class="footer"><span>CAPSTONE · Third Review · Close</span><span>4 / 4</span></div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="prev">← Prev</button>
+    <button type="button" id="next">Next →</button>
+    <a href="./demo/">Working demo</a>
+    <a href="./index.html">Home</a>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    }
+    document.getElementById('prev').onclick = (e) => { e.stopPropagation(); show(i - 1); };
+    document.getElementById('next').onclick = (e) => { e.stopPropagation(); show(i + 1); };
+    document.getElementById('deck').onclick = (e) => {
+      if (e.target.closest('a,button')) return;
+      show(i + 1);
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+      if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+
+    const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+    Promise.all([
+      fetch('./snapshots/backend-snapshot.json').then(r => r.json()),
+      fetch('./snapshots/db-snapshot.json').then(r => r.json()),
+    ]).then(([backend, db]) => {
+      document.getElementById('kpis').innerHTML = [
+        ['API', backend.health.status],
+        ['Holdings', backend.networth.holdings],
+        ['DB tables', Object.keys(db.table_counts).length],
+        ['RAG chunks', db.corpus_count],
+      ].map(([k,v]) => `<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
+      document.getElementById('backend').textContent = JSON.stringify({
+        health: backend.health,
+        networth: backend.networth,
+        firewall: backend.firewall,
+        fin_ask: backend.fin_ask,
+        desk: backend.desk_plans,
+        routes: backend.routes,
+      }, null, 2);
+      document.getElementById('db').textContent = JSON.stringify({
+        engine: db.engine,
+        table_counts: db.table_counts,
+        family: db.family,
+        brainset: db.brainset,
+        day_plans: db.day_plans,
+        mismatches: db.firewall_mismatches,
+      }, null, 2);
+    }).catch((err) => {
+      document.getElementById('backend').textContent = String(err);
+    });
+  </script>
+</body>
+</html>

@@ -10,4 +10,5 @@ dist
 
 apps/api/prisma/*.db
 apps/api/prisma/*.db-journal
+apps/api/*.db
 dump.rdb

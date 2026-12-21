@@ -315,8 +315,22 @@ export class DeskSchedulerService implements OnModuleInit, OnModuleDestroy {
     if (!enabled) return;
 
     try {
-      this.connection = new IORedis(redisUrl, { maxRetriesPerRequest: null });
-      await this.connection.ping();
+      this.connection = new IORedis(redisUrl, {
+        lazyConnect: true,
+        maxRetriesPerRequest: 1,
+        enableOfflineQueue: false,
+        connectTimeout: 1200,
+        retryStrategy: () => null,
+      });
+      this.connection.on("error", () => {
+        /* Redis is optional for local review; in-process fallback covers desk jobs. */
+      });
+      await Promise.race([
+        this.connection.connect().then(() => this.connection?.ping()),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Redis connect timeout")), 1500),
+        ),
+      ]);
 
       this.queue = new Queue("fin-desk-daily", { connection: this.connection });
       this.worker = new Worker(
@@ -338,7 +352,13 @@ export class DeskSchedulerService implements OnModuleInit, OnModuleDestroy {
       // eslint-disable-next-line no-console
       console.log("Fin desk scheduler: BullMQ connected");
     } catch {
-      // Fallback: in-process interval every 24h (also trigger once after 5s in non-test)
+      try {
+        this.connection?.disconnect();
+      } catch {
+        /* ignore */
+      }
+      this.connection = undefined;
+      // Fallback: in-process interval every 24h
       if (process.env.NODE_ENV !== "test" && process.env.VITEST !== "true") {
         this.interval = setInterval(
           () => {

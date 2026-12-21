@@ -15,7 +15,7 @@ describe("Client onboarding e2e", () => {
   const password = "testpass123";
 
   beforeAll(async () => {
-    process.env.DATABASE_URL = `file:${path.resolve(process.cwd(), "prisma", "dev.db")}`;
+    process.env.DATABASE_URL = `file:${path.resolve(process.cwd(), "prisma", "test.db")}`;
     process.env.JWT_SECRET ??= "capstone-dev-jwt-secret-change-in-prod";
     process.env.AA_SYNC_ENABLED = "false";
     process.env.DESK_SCHEDULER_ENABLED = "false";

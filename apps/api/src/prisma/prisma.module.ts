@@ -1,14 +1,23 @@
 import { Global, Injectable, Module, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import { PrismaClient } from "@prisma/client";
+import { existsSync } from "node:fs";
 import path from "node:path";
+
+function resolveSqlitePath(filePath: string): string {
+  if (path.isAbsolute(filePath)) return filePath;
+  const fromCwd = path.resolve(process.cwd(), filePath);
+  if (existsSync(fromCwd)) return fromCwd;
+  // Prisma CLI sqlite URLs are relative to the schema directory.
+  return path.resolve(process.cwd(), "prisma", filePath.replace(/^\.\//, ""));
+}
 
 function resolveDatabaseUrl(): string {
   const fromEnv = process.env.DATABASE_URL;
-  if (fromEnv?.startsWith("file:") && path.isAbsolute(fromEnv.slice(5))) {
-    return fromEnv;
-  }
   if (fromEnv?.startsWith("postgresql:")) {
     return fromEnv;
+  }
+  if (fromEnv?.startsWith("file:")) {
+    return `file:${resolveSqlitePath(fromEnv.slice("file:".length))}`;
   }
   // Stable local default: <cwd>/prisma/dev.db (run API from apps/api)
   const dbPath = path.resolve(process.cwd(), "prisma", "dev.db");

@@ -1,0 +1,58 @@
+{
+  "health": {
+    "status": "ok",
+    "service": "capstone-api",
+    "version": "0.1.0",
+    "timestamp": "2026-12-21T06:56:16.556Z"
+  },
+  "base": "http://localhost:4000",
+  "routes": [
+    "GET /health",
+    "POST /auth/login",
+    "GET /auth/me",
+    "GET /family/networth",
+    "GET /tax/firewall/status",
+    "GET /tax/action-cards",
+    "POST /tax/harvest/scan",
+    "POST /ai/ask",
+    "POST /ai/desk/run",
+    "POST /ai/desk/plans/:id/ca-review",
+    "POST /ai/desk/plans/:id/hni-approve",
+    "POST /ingest/aa/consent",
+    "POST /onboarding/complete"
+  ],
+  "networth": {
+    "family": "Kapoor Family",
+    "total_net_worth_inr": 80000000000,
+    "holdings": 21
+  },
+  "firewall": {
+    "status": "attention",
+    "last_scan": "2026-06-30T03:42:00.000Z",
+    "ais_entries_checked": 847,
+    "matched": 841,
+    "needs_attention": 6
+  },
+  "fin_ask": {
+    "source": "fin",
+    "intent": "structuring",
+    "refused": false,
+    "citations": [
+      "HUF capital gift framework",
+      "Section 56(2)(vii)",
+      "Section 64(2)",
+      "HUF compliance checklist"
+    ],
+    "answer_preview": "You can transfer funds to your HUF, with important caveats:\n\n**Tax implications:**\n\u2022 When a member gifts capital to the family HUF: document the transfer via HUF bank credit, reference the HUF deed, assess Section 64(2) clubbing on future income from gifted assets, and escalate if the gift funds income-producing assets.\n\u2022 Post-gift compliance: update Schedule AL where applicable, maintain board/karta resolution, sepa"
+  },
+  "desk_plans": [
+    {
+      "id": "dp-bs-fam_kapoor_001-20261221",
+      "status": "awaiting_ca",
+      "as_of_date": "2026-12-21",
+      "financial_year": "2026-27",
+      "item_count": 8,
+      "updated_at": "2026-12-21T06:56:03.186Z"
+    }
+  ]
+}

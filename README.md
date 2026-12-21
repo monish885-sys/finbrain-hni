@@ -19,6 +19,8 @@ Open [http://localhost:3000](http://localhost:3000)
 
 **Demo credentials:** `capstone2026`
 
+**Third Review (GitHub Pages):** [slides](https://monish885-sys.github.io/finbrain-hni/slides.html) · [working demo](https://monish885-sys.github.io/finbrain-hni/demo/) · password `capstone2026`
+
 ## What's included
 
 This is a **2-week investor demo** with seeded data for the Kapoor family (₹800 Cr net worth):
@@ -71,8 +73,11 @@ Everything built in this repo must pass the Anti-Goals Gate (see [`AGENTS.md`](A
 ## Deploy
 
 ```bash
+pnpm db:setup
+pnpm dev:api
+pnpm dev
 pnpm build
-# Deploy apps/web to Vercel (root: apps/web)
+# Review stage is published from /site to GitHub Pages.
 ```
 
 ## Post-demo roadmap

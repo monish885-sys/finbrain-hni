@@ -14,7 +14,7 @@ describe("Track B desk + brainset e2e", () => {
 
   beforeAll(async () => {
     process.env.DESK_SCHEDULER_ENABLED = "false";
-    process.env.DATABASE_URL ??= "file:./prisma/dev.db";
+    process.env.DATABASE_URL = "file:./prisma/test.db";
     process.env.JWT_SECRET ??= "capstone-dev-jwt-secret-change-in-prod";
 
     const moduleRef = await Test.createTestingModule({

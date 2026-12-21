@@ -8,6 +8,7 @@ import architect from "./architect-responses.json";
 import dailyGlance from "./daily-glance.json";
 import honestyCheck from "./honesty-check.json";
 import timeMachine from "./time-machine.json";
+import dayPlan from "./day-plan.json";
 
 export const demoData: DemoData = {
   family: family as DemoData["family"],
@@ -21,7 +22,7 @@ export const demoData: DemoData = {
   time_machine: timeMachine as DemoData["time_machine"],
 };
 
-export { family, holdings, netWorthHistory, firewall, actionCards, architect, dailyGlance, honestyCheck, timeMachine };
+export { family, holdings, netWorthHistory, firewall, actionCards, architect, dailyGlance, honestyCheck, timeMachine, dayPlan };
 
 export function getEntityName(entityId: string): string {
   const entity = demoData.family.entities.find((e) => e.id === entityId);

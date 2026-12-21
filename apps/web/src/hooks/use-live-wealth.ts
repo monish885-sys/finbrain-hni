@@ -59,11 +59,23 @@ const emptyFirewall = (): FirewallData => ({
  * Live God Mode — authenticated clients never fall back to Kapoor fixtures.
  */
 export function useLiveWealth(): LiveWealthState {
-  const [mode, setMode] = useState<"live" | "demo" | "loading" | "empty">("loading");
-  const [family, setFamily] = useState<Family>(emptyFamily());
-  const [holdings, setHoldings] = useState<Holding[]>([]);
-  const [firewall, setFirewall] = useState<FirewallData>(emptyFirewall());
-  const [actionCards, setActionCards] = useState<ActionCard[]>([]);
+  const startDemo =
+    typeof window === "undefined" ||
+    !isLiveApiEnabled() ||
+    getAuthMode() === "demo" ||
+    (!tokenPresent() && getAuthMode() !== "live");
+
+  const [mode, setMode] = useState<"live" | "demo" | "loading" | "empty">(
+    startDemo ? "demo" : "loading",
+  );
+  const [family, setFamily] = useState<Family>(startDemo ? demoData.family : emptyFamily());
+  const [holdings, setHoldings] = useState<Holding[]>(startDemo ? demoData.holdings : []);
+  const [firewall, setFirewall] = useState<FirewallData>(
+    startDemo ? demoData.firewall : emptyFirewall(),
+  );
+  const [actionCards, setActionCards] = useState<ActionCard[]>(
+    startDemo ? demoData.action_cards : [],
+  );
   const [familyId, setFamilyId] = useState<string>();
   const [error, setError] = useState<string>();
 

@@ -1,0 +1,76 @@
+{
+  "id": "dp_kapoor_review_001",
+  "brainset_id": "bs_kapoor_001",
+  "as_of_date": "2026-12-21",
+  "financial_year": "2026-27",
+  "status": "awaiting_ca",
+  "summary": "Fin Day Plan for Kapoor Family — 4 items for CA review, then HNI approval. Instructions only.",
+  "items": [
+    {
+      "id": "dpi_001",
+      "category": "advance_tax",
+      "priority": "high",
+      "title": "Q3 advance tax instalment",
+      "details": "Projected advance tax due before 15 Dec already slipped into Q4 watch. Confirm challan 280 with CA before any payment.",
+      "rationale": "Section 208 / 234C — tax on realized STCG plus FD interest after TDS.",
+      "sub_buddy": "statutory_tax",
+      "escalate_to_ca": true,
+      "status": "proposed",
+      "required_citations": ["IT Act s.208", "IT Act s.234C"]
+    },
+    {
+      "id": "dpi_002",
+      "category": "firewall",
+      "priority": "high",
+      "title": "SBI FD interest missing from ledger",
+      "details": "AIS shows ₹2.5 Cr FD interest not booked. Prepare CA memo — do not file from CAPSTONE.",
+      "rationale": "Tax Firewall mismatch mm_001. Reconciliation before notice risk.",
+      "sub_buddy": "statutory_tax",
+      "escalate_to_ca": true,
+      "status": "proposed",
+      "required_citations": ["AIS reconciliation"]
+    },
+    {
+      "id": "dpi_003",
+      "category": "harvest",
+      "priority": "medium",
+      "title": "TATASTEEL harvest instruction",
+      "details": "Pair Groww TATASTEEL loss against RELIANCE gain. User executes on broker — CAPSTONE never places the trade.",
+      "rationale": "Harvest scan from lot-level CAS. Action Card is an instruction only.",
+      "sub_buddy": "statutory_tax",
+      "escalate_to_ca": true,
+      "status": "proposed",
+      "required_citations": ["IT Act s.70"]
+    },
+    {
+      "id": "dpi_004",
+      "category": "nominee",
+      "priority": "medium",
+      "title": "Zerodha demat nominee gap",
+      "details": "Nominee missing on Zerodha demat. Update via Kite — CAPSTONE does not change broker records.",
+      "rationale": "Succession vault audit found 2 nominee gaps.",
+      "sub_buddy": "calendar",
+      "escalate_to_ca": false,
+      "status": "proposed",
+      "required_citations": []
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "chunk_ita_208",
+      "source": "Income Tax Act, 1961",
+      "section": "Section 208",
+      "text": "Advance tax payable if tax liability exceeds ₹10,000 in a financial year",
+      "score": 0.92
+    }
+  ],
+  "tool_traces": [
+    {
+      "tool": "desk.firewall",
+      "inputs_hash": "fam_kapoor_001",
+      "output": "6 mismatches, 1 critical"
+    }
+  ],
+  "created_at": "2026-12-21T04:00:00.000Z",
+  "updated_at": "2026-12-21T04:00:00.000Z"
+}

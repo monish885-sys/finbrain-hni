@@ -10,7 +10,8 @@ export type PortalRouteId =
   | "honesty-check"
   | "time-machine"
   | "vault"
-  | "clients";
+  | "clients"
+  | "desk";
 
 export interface PortalPersona {
   name: string;

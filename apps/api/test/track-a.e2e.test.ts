@@ -13,7 +13,7 @@ describe("Track A foundation e2e", () => {
   let token: string;
 
   beforeAll(async () => {
-    process.env.DATABASE_URL ??= "file:./prisma/dev.db";
+    process.env.DATABASE_URL = "file:./prisma/test.db";
     process.env.JWT_SECRET ??= "capstone-dev-jwt-secret-change-in-prod";
 
     const moduleRef = await Test.createTestingModule({
