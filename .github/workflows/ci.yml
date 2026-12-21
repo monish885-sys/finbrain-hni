@@ -26,6 +26,7 @@ jobs:
           echo 'DATABASE_URL="file:./prisma/dev.db"' > .env
           echo 'JWT_SECRET="ci-jwt-secret"' >> .env
           echo 'DESK_SCHEDULER_ENABLED=false' >> .env
+          pnpm prisma:generate
           pnpm exec prisma migrate deploy
           pnpm prisma:seed
           pnpm corpus:persist || true
