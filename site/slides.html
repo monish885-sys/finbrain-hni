@@ -40,10 +40,17 @@
     .card li::before { content: "▸ "; color: var(--gold); }
     img.shot { width: 100%; height: 118px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); }
     .slide2 img.shot { height: 132px; }
-    pre {
-      background: #0f172a; color: #dbe7ff; border-radius: 8px; padding: 8px;
-      font-size: 11px; line-height: 1.35; overflow: auto; max-height: 210px; white-space: pre-wrap;
+    .snap { display: grid; gap: 6px; }
+    .snap p, .snap li { font-size: 13px; line-height: 1.35; }
+    .snap .k { color: var(--gold); }
+    .routes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .routes span {
+      background: #0f172a; color: var(--light); border-radius: 999px;
+      padding: 4px 8px; font-size: 11px;
     }
+    .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 6px; }
+    .counts div { display: flex; justify-content: space-between; color: var(--light); font-size: 12px; }
+    .counts b { color: var(--gold); font-weight: 600; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
     .kpi { background: var(--deep); border-radius: 10px; padding: 10px; }
     .kpi b { display: block; color: var(--gold); font-size: 20px; }
@@ -103,11 +110,11 @@
       <div class="grid g2">
         <div class="card gold">
           <h3>API snapshot</h3>
-          <pre id="backend">Loading backend snapshot…</pre>
+          <div class="snap" id="backend">Loading backend snapshot…</div>
         </div>
         <div class="card gold">
           <h3>DB snapshot · fam_kapoor_001</h3>
-          <pre id="db">Loading database snapshot…</pre>
+          <div class="snap" id="db">Loading database snapshot…</div>
         </div>
       </div>
       <div class="footer"><span>CAPSTONE · Third Review · Backend &amp; DB</span><span>3 / 4</span></div>
@@ -182,7 +189,7 @@
       }
     });
 
-    const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+    const inr = (n) => '₹' + (Number(n) / 1e7).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
     Promise.all([
       fetch('./snapshots/backend-snapshot.json').then(r => r.json()),
       fetch('./snapshots/db-snapshot.json').then(r => r.json()),
@@ -193,22 +200,22 @@
         ['DB tables', Object.keys(db.table_counts).length],
         ['RAG chunks', db.corpus_count],
       ].map(([k,v]) => `<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
-      document.getElementById('backend').textContent = JSON.stringify({
-        health: backend.health,
-        networth: backend.networth,
-        firewall: backend.firewall,
-        fin_ask: backend.fin_ask,
-        desk: backend.desk_plans,
-        routes: backend.routes,
-      }, null, 2);
-      document.getElementById('db').textContent = JSON.stringify({
-        engine: db.engine,
-        table_counts: db.table_counts,
-        family: db.family,
-        brainset: db.brainset,
-        day_plans: db.day_plans,
-        mismatches: db.firewall_mismatches,
-      }, null, 2);
+      const family = db.family?.[0] || {};
+      const plan = backend.desk_plans?.[0] || {};
+      const citations = (backend.fin_ask?.citations || []).join(' · ');
+      document.getElementById('backend').innerHTML = `
+        <p><span class="k">Health</span> · ${backend.health.service} ${backend.health.version} · ${backend.health.status}</p>
+        <p><span class="k">Family</span> · ${backend.networth.family} · ${inr(backend.networth.total_net_worth_inr)} · ${backend.networth.holdings} holdings</p>
+        <p><span class="k">Firewall</span> · ${backend.firewall.status} · ${backend.firewall.ais_entries_checked} AIS · ${backend.firewall.needs_attention} mismatches</p>
+        <p><span class="k">Fin ask</span> · ${backend.fin_ask.intent} · ${backend.fin_ask.refused ? 'refused' : 'answered'} · ${citations}</p>
+        <p><span class="k">Desk</span> · ${plan.status || 'none'} · ${plan.item_count || 0} items · ${plan.financial_year || ''}</p>
+        <div class="routes">${backend.routes.map((route) => `<span>${route}</span>`).join('')}</div>`;
+      const shown = ['Family', 'Person', 'LegalEntity', 'Asset', 'FirewallMismatch', 'ActionCardRecord', 'BrainsetRecord', 'DayPlanRecord', 'CorpusChunkRecord', 'User'];
+      document.getElementById('db').innerHTML = `
+        <p><span class="k">Engine</span> · ${db.engine}</p>
+        <p><span class="k">Family</span> · ${family.name || 'Kapoor Family'} · onboarding ${family.onboardingStatus || 'complete'} · held-away ${family.heldAwayPct ?? 55}%</p>
+        <p class="muted">${db.note}</p>
+        <div class="counts">${shown.map((name) => `<div><span>${name}</span><b>${db.table_counts[name] ?? 0}</b></div>`).join('')}</div>`;
     }).catch((err) => {
       document.getElementById('backend').textContent = String(err);
     });
